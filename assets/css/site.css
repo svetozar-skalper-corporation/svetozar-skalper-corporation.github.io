@@ -599,7 +599,7 @@ figcaption { margin-top: 12px; color: var(--steel); font-size: 0.86rem; }
   overflow: hidden;
 }
 .member--asame { --c: var(--magenta); }
-.member__ink {
+.member__portrait {
   position: relative;
   margin: 0;
   display: flex;
@@ -614,8 +614,8 @@ figcaption { margin-top: 12px; color: var(--steel); font-size: 0.86rem; }
     repeating-linear-gradient(0deg, rgba(154, 163, 181, 0.05) 0 1px, transparent 1px 26px),
     #07080e;
 }
-.member__ink img { max-height: min(46vh, 420px); width: auto; filter: drop-shadow(0 0 34px color-mix(in srgb, var(--c) 55%, transparent)); }
-.member__ink figcaption { margin: 0; color: var(--steel); font-size: 0.78rem; letter-spacing: 0.04em; }
+.member__portrait img { max-height: min(46vh, 420px); width: auto; filter: drop-shadow(0 0 34px color-mix(in srgb, var(--c) 55%, transparent)); }
+.member__portrait figcaption { margin: 0; color: var(--steel); font-size: 0.78rem; letter-spacing: 0.04em; }
 /* The party favours: mushrooms, pills, cocktails and sparkle drifting around the crew. */
 .party { position: absolute; inset: 0; pointer-events: none; }
 .party i {
