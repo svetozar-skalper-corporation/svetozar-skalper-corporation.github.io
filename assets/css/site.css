@@ -57,6 +57,16 @@ body::before {
     radial-gradient(40vw 40vh at 85% 15%, rgba(128, 64, 255, 0.08), transparent 70%);
 }
 
+/* The haze canvas (site.js) floats between the brand wash and the floors. */
+.haze {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--cyan); text-underline-offset: 0.2em; }
 a:hover { color: var(--text); }

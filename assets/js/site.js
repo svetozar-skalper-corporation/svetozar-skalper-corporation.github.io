@@ -3,6 +3,8 @@
 
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (selector, root = document) => root.querySelector(selector);
+// Shared club state: the elevator writes the floor, the dancefloor writes the bass, the haze reads both.
+const club = { floor: "D", bass: 0 };
 
 /* ── The door: the handshake types itself once, on arrival ─────────────────── */
 (function handshake() {
@@ -44,6 +46,7 @@ const $ = (selector, root = document) => root.querySelector(selector);
   if (!display || !("IntersectionObserver" in window)) return;
   const bar = $(".elevator__buttons");
   const set = (floor) => {
+    club.floor = floor;
     display.textContent = floor;
     links.forEach((a) => (a.dataset.floor === floor ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
     // On the mobile bar, keep the lit button in view.
@@ -254,6 +257,7 @@ const $ = (selector, root = document) => root.querySelector(selector);
       levels[i] = Math.max(v, levels[i] * 0.93); // peak hold, so a hat lingers long enough to see
       bar.style.height = `${12 + levels[i] * 88}%`;
     });
+    club.bass = (levels[0] + levels[1] + levels[2]) / 3;
     raf = requestAnimationFrame(draw);
   };
 
@@ -270,6 +274,7 @@ const $ = (selector, root = document) => root.querySelector(selector);
       if (rig) rig.stop();
       rig = null;
       levels.fill(0);
+      club.bass = 0;
       eq.classList.remove("is-on");
       bars.forEach((bar) => (bar.style.height = ""));
     }
@@ -371,4 +376,155 @@ const $ = (selector, root = document) => root.querySelector(selector);
     clearTimeout(resized);
     resized = setTimeout(() => Math.abs(canvas.getBoundingClientRect().width - W) > 1 && plant(), 200);
   });
+})();
+
+/* ── The haze: holo smoke in the elevator shaft ────────────────────────────────
+   Puffs drift diagonally along the brand gradient, rise past you as you scroll
+   down, take on the colour of the floor you're on and pulse with the beat. */
+(function haze() {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext && canvas.getContext("2d");
+  if (!ctx) return;
+  canvas.className = "haze";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.prepend(canvas);
+
+  const K = 0.6; // smoke is soft: render at 60% and let the browser scale it up
+  const RGB = { cyan: [61, 242, 255], violet: [128, 64, 255], magenta: [255, 79, 192], amber: [255, 179, 71] };
+  const FAMILIES = [["cyan", "violet"], ["violet", "magenta"], ["magenta", "amber"], ["amber", "cyan"]];
+  // How strongly each colour family shows on each floor: the club lighting.
+  const MOOD = {
+    D: [1, 0.8, 0.5, 0.3], L: [1, 0.6, 0.4, 0.3], B1: [0.7, 1, 0.6, 0.3], B2: [1, 0.45, 0.25, 0.25],
+    B3: [0.9, 0.8, 0.3, 0.25], B4: [0.25, 0.55, 1, 0.75], B5: [0.3, 1, 1, 0.25], B6: [0.3, 0.35, 0.75, 1],
+    B7: [0.6, 0.8, 0.45, 0.3], B8: [0.6, 0.6, 0.8, 0.5], X: [0.8, 0.8, 0.8, 0.8],
+  };
+  const weight = MOOD.D.slice();
+
+  // Each cloud is pre-rendered once: billowy on top, flat underneath, shading from one brand
+  // colour to the next across its width. A frame is then only a few drawImage calls.
+  const sprite = (family) => {
+    const SW = 512, SH = 256, c = document.createElement("canvas");
+    c.width = SW;
+    c.height = SH;
+    const g = c.getContext("2d");
+    g.globalCompositeOperation = "lighter";
+    const [a, b] = family.map((name) => RGB[name]);
+    const n = 26 + Math.floor(Math.random() * 10);
+    for (let i = 0; i < n; i++) {
+      const t = Math.random() * 2 - 1; // -1..1 across the cloud
+      const span = Math.sqrt(1 - t * t); // the cloud is tallest in the middle
+      const x = SW / 2 + t * SW * 0.32;
+      const y = SH * 0.62 - Math.random() * span * SH * 0.28;
+      const rad = SH * (0.1 + Math.random() * 0.14) * (0.6 + span * 0.6);
+      const k = (t + 1) / 2;
+      const [R, G, B] = a.map((v, j) => Math.round(v + (b[j] - v) * k));
+      const grd = g.createRadialGradient(x, y, 0, x, y, rad);
+      grd.addColorStop(0, `rgba(${R},${G},${B},0.3)`);
+      grd.addColorStop(0.55, `rgba(${R},${G},${B},0.11)`);
+      grd.addColorStop(1, `rgba(${R},${G},${B},0)`);
+      g.fillStyle = grd;
+      g.beginPath();
+      g.arc(x, y, rad, 0, Math.PI * 2);
+      g.fill();
+    }
+    return c;
+  };
+  const sprites = FAMILIES.map((f) => [sprite(f), sprite(f), sprite(f)]);
+
+  let W = 0, H = 0, puffs = [], dust = [], raf = 0, last = 0, lastScroll = window.scrollY;
+  const fit = () => {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.ceil(W * K);
+    canvas.height = Math.ceil(H * K);
+  };
+  const build = () => {
+    const n = Math.round(Math.min(18, Math.max(8, (W * H) / 85000)));
+    puffs = Array.from({ length: n }, (_, i) => ({
+      fam: i % 4, img: sprites[i % 4][i % 3],
+      size: 340 + Math.random() * 480, x: Math.random() * W, y: Math.random() * H,
+      depth: 0.25 + Math.random() * 0.75, vx: 0.06 + Math.random() * 0.12, vy: -(0.04 + Math.random() * 0.08),
+      rot: -0.36 + (Math.random() - 0.5) * 0.3, vr: (Math.random() - 0.5) * 0.0004, // tilted along the drift
+      alpha: 0.24 + Math.random() * 0.2, phase: Math.random() * Math.PI * 2,
+    }));
+    dust = Array.from({ length: Math.round(n * 2.5) }, (_, i) => ({
+      x: Math.random() * W, y: Math.random() * H, depth: 0.6 + Math.random() * 0.8,
+      vx: 0.1 + Math.random() * 0.15, vy: -(0.12 + Math.random() * 0.2),
+      phase: Math.random() * Math.PI * 2, speed: 0.0015 + Math.random() * 0.003,
+      rgb: RGB[["cyan", "violet", "magenta", "amber"][i % 4]], r: 1.5 + Math.random() * 2.5,
+    }));
+  };
+  const wrap = (p, m) => {
+    if (p.x - m > W) p.x -= W + 2 * m; else if (p.x + m < 0) p.x += W + 2 * m;
+    if (p.y - m > H) p.y -= H + 2 * m; else if (p.y + m < 0) p.y += H + 2 * m;
+  };
+
+  const draw = (now, dt, dy) => {
+    ctx.setTransform(K, 0, 0, K, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    const pulse = 1 + club.bass * 0.9;
+    for (const p of puffs) {
+      p.x += p.vx * dt * (0.5 + p.depth);
+      p.y += p.vy * dt * (0.5 + p.depth) - dy * p.depth * 0.5; // far smoke rises slower than the page
+      p.rot += p.vr * dt;
+      if (Math.abs(p.rot + 0.36) > 0.25) p.vr = -p.vr; // a slow sway, never a spin
+      wrap(p, p.size / 2);
+      const breathe = 0.8 + 0.2 * Math.sin(now * 0.0005 + p.phase);
+      const s = p.size * (1 + club.bass * 0.08 * p.depth);
+      ctx.globalAlpha = Math.min(1, p.alpha * weight[p.fam] * breathe * pulse);
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.drawImage(p.img, -s / 2, -s / 4, s, s / 2);
+      ctx.restore();
+    }
+    for (const d of dust) {
+      d.x += d.vx * dt * d.depth;
+      d.y += d.vy * dt * d.depth - dy * d.depth; // close dust can outrun the page
+      wrap(d, 8);
+      const twinkle = Math.pow(Math.max(0, Math.sin(now * d.speed + d.phase)), 3);
+      if (twinkle < 0.02) continue;
+      const [R, G, B] = d.rgb;
+      ctx.globalAlpha = twinkle * 0.85;
+      ctx.fillStyle = `rgb(${R},${G},${B})`;
+      ctx.fillRect(d.x - d.r * 2, d.y - 0.6, d.r * 4, 1.2);
+      ctx.fillRect(d.x - 0.6, d.y - d.r * 2, 1.2, d.r * 4);
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r * 0.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  const tick = (now) => {
+    raf = requestAnimationFrame(tick);
+    if (now - last < 32) return; // ~30 fps is plenty for smoke
+    const dt = Math.min(3, (now - last) / 16.7);
+    last = now;
+    const dy = Math.max(-H / 2, Math.min(H / 2, window.scrollY - lastScroll)); // anchor jumps shouldn't fling the smoke
+    lastScroll = window.scrollY;
+    const target = MOOD[club.floor] || MOOD.X;
+    for (let f = 0; f < 4; f++) weight[f] += (target[f] - weight[f]) * Math.min(1, 0.03 * dt);
+    draw(now, dt, dy);
+  };
+
+  fit();
+  build();
+  if (calm) {
+    // Reduced motion: one still frame of haze, redrawn only when the window changes.
+    draw(0, 0, 0);
+    window.addEventListener("resize", () => { fit(); draw(0, 0, 0); });
+    return;
+  }
+  window.addEventListener("resize", fit);
+  document.addEventListener("visibilitychange", () => {
+    cancelAnimationFrame(raf);
+    if (!document.hidden) {
+      last = performance.now();
+      lastScroll = window.scrollY;
+      raf = requestAnimationFrame(tick);
+    }
+  });
+  raf = requestAnimationFrame(tick);
 })();
