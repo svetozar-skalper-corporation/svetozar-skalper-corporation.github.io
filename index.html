@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Svetozar Skalper Corporation — a Sci-Fi VIP club</title>
+  <meta name="description" content="Svetozar Skalper Corporation is a Sci-Fi VIP member: an anonymous club of wizards, nerds, life lovers and dumb asses building blockchain, trading, apps, data, LLM, cloud and security work — then breaking it before anyone else can." />
+  <meta name="theme-color" content="#0d0810" />
+  <meta property="og:title" content="Svetozar Skalper Corporation" />
+  <meta property="og:description" content="A Sci-Fi VIP club of wizards, nerds, life lovers and dumb asses. No names. No faces. Just the work." />
+  <meta property="og:image" content="https://svetozar-skalper-corporation.github.io/assets/img/og.png" />
+  <meta property="og:url" content="https://svetozar-skalper-corporation.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/Orbitron.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#lobby">Skip the door</a>
+
+  <nav class="elevator" aria-label="Floors">
+    <p class="elevator__display" aria-hidden="true"><span id="floor-now">D</span></p>
+    <ol class="elevator__buttons">
+      <li><a href="#door" data-floor="D"><b>D</b><span>Door</span></a></li>
+      <li><a href="#lobby" data-floor="L"><b>L</b><span>Lobby</span></a></li>
+      <li><a href="#club" data-floor="B1"><b>B1</b><span>The club</span></a></li>
+      <li><a href="#lab" data-floor="B2"><b>B2</b><span>The lab</span></a></li>
+      <li><a href="#vault" data-floor="B3"><b>B3</b><span>The vault</span></a></li>
+      <li><a href="#casino" data-floor="B4"><b>B4</b><span>The casino</span></a></li>
+      <li><a href="#dancefloor" data-floor="B5"><b>B5</b><span>The dancefloor</span></a></li>
+      <li><a href="#garden" data-floor="B6"><b>B6</b><span>The garden</span></a></li>
+      <li><a href="#confessional" data-floor="B7"><b>B7</b><span>The confessional</span></a></li>
+      <li><a href="#rules" data-floor="B8"><b>B8</b><span>House rules</span></a></li>
+      <li><a href="#exit" data-floor="X"><b>X</b><span>Exit</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- D · The door -->
+    <section id="door" class="door" data-floor="D" aria-labelledby="door-title">
+      <h1 id="door-title" class="door__title"><img src="assets/img/title.svg" alt="Svetozar Skalper Corporation" width="1200" height="210" /></h1>
+      <div class="door__stage">
+        <div class="door__left">
+          <div class="terminal door__terminal" role="group" aria-label="Club entrance">
+            <p class="terminal__bar"><span></span><span></span><span></span> ssh club.skalper</p>
+            <ol class="terminal__lines" id="handshake">
+              <li class="cmd"><span class="prompt">$</span> ssh member@club.skalper --anonymous</li>
+              <li><span class="dim">handshake</span> <span class="ok">ok</span></li>
+              <li><span class="dim">real name</span> not required</li>
+              <li><span class="dim">face</span> not required</li>
+              <li><span class="dim">vibe check</span> <span class="ok">immaculate</span></li>
+              <li class="granted">access granted.</li>
+              <li class="welcome">welcome back, nobody.</li>
+            </ol>
+          </div>
+          <div class="door__copy">
+            <p class="door__vip">Svetozar Skalper Corporation is a Sci-Fi VIP member.</p>
+            <p class="door__street">The Skalpers of Svetozar Street. Catch us if you can.</p>
+            <p>A VIP club of wizards, nerds, life lovers and dumb asses. We build what moves money, minds and machines, then we try to break it before anyone else can.</p>
+            <p class="actions">
+              <a class="btn btn--holo" href="#lobby">Enter the club</a>
+              <a class="btn" href="mailto:svetozar@svetozarskalper.io">Write to us</a>
+            </p>
+          </div>
+        </div>
+        <figure class="door__diamond">
+          <img src="assets/img/diamond.png" alt="The Svetozar Skalper diamond" width="546" height="712" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- L · Lobby -->
+    <section id="lobby" class="floor" data-floor="L" aria-labelledby="lobby-title">
+      <header class="floor__head">
+        <span class="floor__code" aria-hidden="true">L</span>
+        <h2 id="lobby-title" class="holo">The lobby</h2>
+        <p class="floor__lede">Our charter. Seven lines, read them at the door.</p>
+      </header>
+      <ul class="charter">
+        <li>Svetozar Skalper is fictional. The work is not.</li>
+        <li>We like anonymity. No faces, no résumés, no personal brands: the work speaks first.</li>
+        <li>One crew runs the whole loop. We build it, ship it, break it and fix it.</li>
+        <li class="charter__shroom">We support psychedelics for neural pathway growth. <span class="shrooms" aria-hidden="true">🍄🧠🍄✨🍄</span></li>
+        <li>We love crypto, order flow, a good gamble and a better party.</li>
+        <li>Never static. Always on the move.</li>
+        <li>Not perfect. Always learning.</li>
+      </ul>
+      <figure class="trailer">
+        <img src="assets/img/svetozar-skalper-corporation.gif" loading="lazy" width="1200" height="720" alt="The club trailer: an anonymous ssh handshake, the four member classes, trading signals mined into a blockchain, data becoming models, apps and cloud, a red-team path closed by a shield, the build-ship-break-fix loop and a learning curve, ending on the diamond" />
+        <figcaption>The trailer. Rendered frame by frame from a real OpenTUI program, then drawn and encoded in Swift.</figcaption>
+      </figure>
+    </section>
+
+    <!-- B1 · The club -->
+    <section id="club" class="floor" data-floor="B1" aria-labelledby="club-title">
+      <header class="floor__head">
+        <span class="floor__code" aria-hidden="true">B1</span>
+        <h2 id="club-title" class="holo">The club</h2>
+        <p class="floor__lede">Four kinds of members. Everyone carries a card; nobody carries a name.</p>
+      </header>
+      <ul class="cards">
+        <li class="vip vip--violet">
+          <p class="vip__sigil" aria-hidden="true">🧙</p>
+          <h3 class="vip__class">Wizards</h3>
+          <dl>
+            <dt>Superpower</dt><dd>casts code that shouldn't work</dd>
+            <dt>Weakness</dt><dd>explains it in runes</dd>
+          </dl>
+          <p class="vip__number" aria-hidden="true">•••• •••• 0x2A</p>
+        </li>
+        <li class="vip vip--cyan">
+          <p class="vip__sigil" aria-hidden="true">🤓</p>
+          <h3 class="vip__class">Nerds</h3>
+          <dl>
+            <dt>Superpower</dt><dd>reads RFCs for fun</dd>
+            <dt>Weakness</dt><dd>reads RFCs at parties</dd>
+          </dl>
+          <p class="vip__number" aria-hidden="true">•••• •••• 1337</p>
+        </li>
+        <li class="vip vip--amber">
+          <p class="vip__sigil" aria-hidden="true">🍷</p>
+          <h3 class="vip__class">Life lovers</h3>
+          <dl>
+            <dt>Superpower</dt><dd>ships it, then dances</dd>
+            <dt>Weakness</dt><dd>dances, then ships it</dd>
+          </dl>
+          <p class="vip__number" aria-hidden="true">•••• •••• 0420</p>
+        </li>
+        <li class="vip vip--magenta">
+          <p class="vip__sigil" aria-hidden="true">🫠</p>
+          <h3 class="vip__class">Dumb asses</h3>
+          <dl>
+            <dt>Superpower</dt><dd>asks the question nobody asked</dd>
+            <dt>Weakness</dt><dd>presses the red button. Twice.</dd>
+          </dl>
+          <p class="vip__number" aria-hidden="true">•••• •••• 0000</p>
+        </li>
+      </ul>
+      <p class="aside">Dumb asses are founding members, not a punchline. The "stupid" question is the one that finds the bug everybody else walked past.</p>
+    </section>
+
+    <!-- B2 · The lab -->
+    <section id="lab" class="floor" data-floor="B2" aria-labelledby="lab-title">
+      <header class="floor__head">
+        <span class="floor__code" aria-hidden="true">B2</span>
+        <h2 id="lab-title" class="holo">The lab</h2>
+        <p class="floor__lede">What we build, what we break and what we build it with. The problem picks the language; we stopped counting.</p>
+      </header>
+      <div class="terminal">
+        <p class="terminal__bar"><span></span><span></span><span></span> /arsenal</p>
+        <p class="ls__cmd"><span class="prompt">$</span> ls -la /arsenal</p>
+        <ul class="ls">
+          <li><span class="ls__perm">drwxr-x---</span><span class="ls__name">blockchain/</span><span>full nodes, smart contracts, wallets, on-chain analytics</span></li>
+          <li><span class="ls__perm">drwxr-x---</span><span class="ls__name">algo-trading/</span><span>strategies, backtests, order flow, execution, risk</span></li>
+          <li><span class="ls__perm">drwxr-x---</span><span class="ls__name">quant-engineering/</span><span>order flow, market microstructure, execution math, latency</span></li>
+          <li><span class="ls__perm">drwxr-x---</span><span class="ls__name">custom-apps/</span><span>terminal UIs, web, mobile, desktop, internal tools</span></li>
+          <li><span class="ls__perm">drwxr-x---</span><span class="ls__name">data-science/</span><span>pipelines, models, dashboards, charts that tell the truth</span></li>
+          <li><span class="ls__perm">drwxr-x---</span><span class="ls__name">hard-sciences/</span><span>math, physics, statistics, cryptography: the stuff under the stuff</span></li>
+          <li><span class="ls__perm">drwxr-x---</span><span class="ls__name">llms/</span><span>agents, squads, RAG, MCP tools, evals</span></li>
+          <li><span class="ls__perm">drwxr-x---</span><span class="ls__name">cloud/</span><span>containers, Kubernetes, serverless, multi-region</span></li>
+          <li><span class="ls__perm">drwxr-x---</span><span class="ls__name">infrastructure/</span><span>Ansible, Terraform and OpenTofu, Vault and OpenBao, observability</span></li>
+          <li><span class="ls__perm">drwxr-x---</span><span class="ls__name">security/</span><span>hardening, audits, threat modeling, secrets hygiene</span></li>
+          <li><span class="ls__perm">drwx------</span><span class="ls__name ls__name--red">red-teaming/</span><span>adversary emulation, end to end</span></li>
+          <li><span class="ls__perm">drwx------</span><span class="ls__name ls__name--red">pentesting/</span><span>web, API, cloud, containers, smart contracts</span></li>
+          <li><span class="ls__perm">drwx------</span><span class="ls__name ls__name--red">hacking/</span><span>CTFs, reverse engineering, OSINT, research</span></li>
+          <li><span class="ls__perm">-rwxr-xr-x</span><span class="ls__name">and-more</span><span>if it runs on electricity, someone here has tried to break it</span></li>
+        </ul>
+      </div>
+      <p class="warning"><strong>Authorized targets only.</strong> Red teaming, pentesting and hacking happen on systems we own or with explicit written permission. Always.</p>
+      <h3 class="sub" id="stack">The stack we back</h3>
+      <div class="terminal">
+        <p class="terminal__bar"><span></span><span></span><span></span> allies.toml</p>
+        <p class="ls__cmd"><span class="prompt">$</span> cat ~/.skalper/allies.toml</p>
+        <p class="toml__table">[allies]</p>
+        <dl class="toml">
+          <div><dt>rust</dt><dd>"fearless concurrency, and we mean it"</dd></div>
+          <div><dt>python</dt><dd>"the duct tape holding the universe together"</dd></div>
+          <div><dt>powershell</dt><dd>"objects in the pipe. yes, really."</dd></div>
+          <div><dt>microsoft</dt><dd>"Azure, .NET, Windows: the whole estate"</dd></div>
+          <div><dt>linux-foundation</dt><dd>"Linux, Kubernetes, OpenTofu and the rest of the commons"</dd></div>
+          <div><dt>github</dt><dd>"where the work lives, this page included"</dd></div>
+          <div><dt>open-source</dt><dd>"the community we take from and give back to"</dd></div>
+          <div><dt>llms</dt><dd class="toml__hot">"all of them, especially the uncensored ones"</dd></div>
+        </dl>
+      </div>
+      <p class="note">We use them, ship with them and give back. Names belong to their owners; no affiliation implied.</p>
+    </section>
+
+    <!-- B3 · The vault -->
+    <section id="vault" class="floor" data-floor="B3" aria-labelledby="vault-title">
+      <header class="floor__head">
+        <span class="floor__code" aria-hidden="true">B3</span>
+        <h2 id="vault-title" class="holo">The vault</h2>
+        <p class="floor__lede">Most of what we build stays members only. This one is out in the open.</p>
+      </header>
+      <article class="case">
+        <figure class="case__media">
+          <img src="assets/img/opencode-central.gif" loading="lazy" width="1200" height="720" alt="OpenCode Central: one prompt is routed, approved, verified and saved as a reusable squad" />
+        </figure>
+        <div class="case__body">
+          <h3 class="case__title">OpenCode Central</h3>
+          <p class="case__tag">One setup turns every prompt into verified agent work under your control.</p>
+          <p>A shared configuration layer for <a href="https://opencode.ai">OpenCode V2</a>, running on <a href="https://venice.ai">Venice.ai</a> models. It sits on top of both, and it isn't a fork of either.</p>
+          <ul class="ticks">
+            <li><strong>Routing first, no LLM in the loop.</strong> A deterministic resolver fingerprints the repo and picks an owner before any specialist starts.</li>
+            <li><strong>Nothing is created until you approve.</strong> New squads and every workflow gate wait for your decision.</li>
+            <li><strong>Only complete work moves.</strong> Handoffs are schema and hash checked, and a failing check comes back as a named rejection.</li>
+            <li><strong>Budgets are enforced by code.</strong> Attempt caps and dollar ceilings live in a ledger, not in a prompt.</li>
+            <li><strong>Keys stay in your vault.</strong> The launcher loads them from 1Password or Bitwarden.</li>
+            <li><strong>Squads you approve stay reusable</strong>, in the repo they were built for or shared across every project.</li>
+          </ul>
+          <pre class="code"><code>git clone https://github.com/svetozar-skalper-corporation/opencode-global-settings.git ~/.config/opencode</code></pre>
+          <p class="note">Back up an existing <code>~/.config/opencode</code> first. MIT licence.</p>
+          <p class="actions"><a class="btn btn--holo" href="https://github.com/svetozar-skalper-corporation/opencode-global-settings">Open OpenCode Central on GitHub</a></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- B4 · The casino -->
+    <section id="casino" class="floor" data-floor="B4" aria-labelledby="casino-title">
+      <header class="floor__head">
+        <span class="floor__code" aria-hidden="true">B4</span>
+        <h2 id="casino-title" class="holo">The casino</h2>
+        <p class="floor__lede">We love crypto and a good gamble. We also do the math.</p>
+      </header>
+      <div class="casino">
+        <ul class="house">
+          <li><strong>Not your keys, not your coins.</strong> Self-custody is a lifestyle.</li>
+          <li><strong>The house edge is a fee with better lighting.</strong> Know it before you sit down.</li>
+          <li><strong>Kelly says bet the edge, not the vibe.</strong> Size like a quant, celebrate like a life lover.</li>
+          <li><strong>Provably fair or it didn't happen.</strong> If you can't verify the roll, it's not a game, it's a donation.</li>
+          <li><strong>When it pours, it rains.</strong> Throw a bitcoin. <span aria-hidden="true">₿</span>
+            <p class="actions"><button class="btn" type="button" id="make-it-rain">Throw a bitcoin</button></p>
+          </li>
+        </ul>
+        <div class="terminal dice" id="dice">
+          <p class="terminal__bar"><span></span><span></span><span></span> dice --provably-fair</p>
+          <p class="dice__rule">Roll under <b>49.50</b> to double your chips. House edge 1%.</p>
+          <p class="dice__result" aria-live="polite"><span id="dice-roll">--.--</span> <span id="dice-verdict" class="dice__verdict">place your bet</span></p>
+          <p class="dice__chips">Chips <b id="dice-chips">1000</b> <span class="dim">(play money, zero stakes)</span></p>
+          <dl class="dice__seeds">
+            <dt>Server seed hash</dt><dd id="dice-hash">generating…</dd>
+            <dt><label for="dice-client">Client seed</label></dt><dd><input id="dice-client" type="text" value="skalper" maxlength="32" spellcheck="false" autocomplete="off" /></dd>
+            <dt>Nonce</dt><dd id="dice-nonce">0</dd>
+            <dt>Last server seed</dt><dd id="dice-reveal" class="dim">revealed after the roll</dd>
+          </dl>
+          <p class="actions"><button class="btn btn--holo" type="button" id="dice-roll-btn">Roll for 10 chips</button></p>
+          <p class="note">Roll = first 8 hex of HMAC-SHA256(server seed, "client seed:nonce") ÷ 2³² × 100. The hash is shown before you roll and the seed after, so you can check every result yourself.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- B5 · The dancefloor -->
+    <section id="dancefloor" class="floor" data-floor="B5" aria-labelledby="dance-title">
+      <header class="floor__head">
+        <span class="floor__code" aria-hidden="true">B5</span>
+        <h2 id="dance-title" class="holo">The dancefloor</h2>
+        <p class="floor__lede">We ship hard and party harder. Psytrance at 145 BPM until the sun comes up; the best ideas get their second opinion here.</p>
+      </header>
+      <div class="flyer">
+        <div class="flyer__lineup">
+          <p class="flyer__tonight">Tonight on B5</p>
+          <ol class="lineup">
+            <li>DJ Merge Conflict</li>
+            <li>MC Segfault</li>
+            <li>Goa Gradient Descent <span class="dim">(sunrise set)</span></li>
+            <li>The Kelly Criterions</li>
+            <li>Rug Pull <span class="dim">(live, unfortunately)</span></li>
+            <li>404 &amp; the Not Founds</li>
+          </ol>
+        </div>
+        <div class="flyer__door">
+          <dl>
+            <dt>Sound</dt><dd>psytrance, 145 BPM, rolling bass</dd>
+            <dt>Dress code</dt><dd>anonymous</dd>
+            <dt>Company</dt><dd>great people, beautiful people, zero NPCs</dd>
+            <dt>Door policy</dt><dd>good vibes, phones down, glasses up</dd>
+            <dt>Closing time</dt><dd>when the build is green</dd>
+          </dl>
+          <div class="eq" id="eq" aria-hidden="true"></div>
+          <p class="actions"><button class="btn" type="button" id="beat" aria-pressed="false">Drop the beat</button></p>
+          <p class="note">Sound on. A 145 BPM psytrance loop, synthesized live in your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- B6 · The garden -->
+    <section id="garden" class="floor" data-floor="B6" aria-labelledby="garden-title">
+      <header class="floor__head">
+        <span class="floor__code" aria-hidden="true">B6</span>
+        <h2 id="garden-title" class="holo">The garden</h2>
+        <p class="floor__lede garden__statement">We support psychedelics for neural pathway growth. <span aria-hidden="true">🍄🧠🍄</span></p>
+      </header>
+      <div class="garden">
+        <div class="garden__copy">
+          <p>Neuroplasticity is a feature, not a bug. A mind that grows new pathways writes stranger code, asks better questions and laughs more.</p>
+          <ul class="ticks">
+            <li><strong>Set, setting, sitter.</strong> <span aria-hidden="true">🍄</span></li>
+            <li><strong>Start low, go slow.</strong> <span aria-hidden="true">🍄🍄</span></li>
+            <li><strong>Integrate the trip.</strong> Insight without follow-through is just a nice evening. <span aria-hidden="true">🍄🍄🍄</span></li>
+          </ul>
+          <p class="note">Not medical advice. Know your laws, your source and your dose.</p>
+        </div>
+        <div class="soil">
+          <canvas id="mycelium" width="640" height="420" aria-label="Mycelium garden: click to grow a neural pathway" role="img"></canvas>
+          <p class="actions"><button class="btn" type="button" id="grow">Grow a pathway <span aria-hidden="true">🍄</span></button></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- B7 · The confessional -->
+    <section id="confessional" class="floor" data-floor="B7" aria-labelledby="conf-title">
+      <header class="floor__head">
+        <span class="floor__code" aria-hidden="true">B7</span>
+        <h2 id="conf-title" class="holo">The confessional</h2>
+        <p class="floor__lede">We're not perfect. We're not proud of the mistakes, we're proud of what we do next.</p>
+      </header>
+      <div class="confess">
+        <pre class="diff" aria-label="What we got wrong, and what we changed"><code><span class="del">- "it works on my machine"</span>
+<span class="add">+ wrote the test first</span>
+<span class="del">- "nobody will ever click that"</span>
+<span class="add">+ somebody clicked that. added the guard.</span>
+<span class="del">- trusted the input</span>
+<span class="add">+ never trusted the input again</span>
+<span class="del">- "we know this stack"</span>
+<span class="add">+ read the changelog. found three new ways it breaks.</span></code></pre>
+        <ul class="ticks">
+          <li><strong>Every bug becomes a test.</strong> It only gets to surprise us once.</li>
+          <li><strong>Every attack becomes a defense.</strong> What the red team finds, the build team fixes, and both write it down.</li>
+          <li><strong>Blameless postmortems.</strong> We fix the system, not the person.</li>
+          <li><strong>Curiosity on schedule.</strong> CTFs, papers, forks and side quests are where the next real skill comes from.</li>
+          <li><strong>Ask the dumb question.</strong> Out loud. Early.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- B8 · House rules -->
+    <section id="rules" class="floor" data-floor="B8" aria-labelledby="rules-title">
+      <header class="floor__head">
+        <span class="floor__code" aria-hidden="true">B8</span>
+        <h2 id="rules-title" class="holo">House rules</h2>
+      </header>
+      <ol class="plaque">
+        <li>Ship it. Break it. Fix it. Repeat.</li>
+        <li>Ask the dumb question. Dumb asses are founding members.</li>
+        <li>Leave no trace, except good code.</li>
+        <li>Authorized targets only.</li>
+        <li>Anonymous, not unaccountable. The work carries the signature.</li>
+        <li>Take the work seriously, never ourselves.</li>
+        <li>Life is short, the backlog isn't. Go live a little.</li>
+      </ol>
+    </section>
+
+    <!-- X · Exit -->
+    <section id="exit" class="exit" data-floor="X" aria-labelledby="exit-title">
+      <img class="exit__logo" src="assets/img/svetozar_skalper.png" loading="lazy" width="1672" height="941" alt="Svetozar Skalper Corporation" />
+      <h2 id="exit-title" class="exit__title">Want something built, or broken? Want in?</h2>
+      <p>No names required.</p>
+      <p><a class="mail" href="mailto:svetozar@svetozarskalper.io">svetozar@svetozarskalper.io</a></p>
+      <p class="exit__catch">Catch us if you can.</p>
+      <p class="exit__sign">The Skalpers of Svetozar Street</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Svetozar Skalper Corporation is a Sci-Fi VIP member. Svetozar Skalper is fictional; the work is not.</p>
+    <p>This page is static. We never are.</p>
+    <p>No cookies, no trackers, no analytics on this page. <a href="https://github.com/svetozar-skalper-corporation">GitHub</a></p>
+  </footer>
+</body>
+</html>
