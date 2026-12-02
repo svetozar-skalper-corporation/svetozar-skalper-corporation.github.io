@@ -1,6 +1,6 @@
 # svetozar-skalper-corporation.github.io
 
-The club's website: https://svetozar-skalper-corporation.github.io
+The club's website: https://svetozar-skalper-corporation.io
 
 Svetozar Skalper Corporation is a Sci-Fi VIP member. This is a static site with no build step, no cookies, no trackers and no network calls beyond its own files.
 
