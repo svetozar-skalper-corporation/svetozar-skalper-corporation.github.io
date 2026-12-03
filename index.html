@@ -17,6 +17,7 @@
   <link rel="preload" href="assets/fonts/Orbitron.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="assets/css/site.css" />
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/projects.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#lobby">Skip the door</a>
@@ -208,29 +209,14 @@
       <header class="floor__head">
         <span class="floor__code" aria-hidden="true">B3</span>
         <h2 id="vault-title" class="holo">The vault</h2>
-        <p class="floor__lede">Most of what we build stays members only. This one is out in the open.</p>
+        <p class="floor__lede">What we've shipped, out in the open. Most of the club's work stays behind the door; this shelf is the public part.</p>
       </header>
-      <article class="case">
-        <figure class="case__media">
-          <img src="assets/img/opencode-central.gif" loading="lazy" width="1200" height="720" alt="OpenCode Central: one prompt is routed, approved, verified and saved as a reusable squad" />
-        </figure>
-        <div class="case__body">
-          <h3 class="case__title">OpenCode Central</h3>
-          <p class="case__tag">One setup turns every prompt into verified agent work under your control.</p>
-          <p>A shared configuration layer for <a href="https://opencode.ai">OpenCode V2</a>, running on <a href="https://venice.ai">Venice.ai</a> models. It sits on top of both, and it isn't a fork of either.</p>
-          <ul class="ticks">
-            <li><strong>Routing first, no LLM in the loop.</strong> A deterministic resolver fingerprints the repo and picks an owner before any specialist starts.</li>
-            <li><strong>Nothing is created until you approve.</strong> New squads and every workflow gate wait for your decision.</li>
-            <li><strong>Only complete work moves.</strong> Handoffs are schema and hash checked, and a failing check comes back as a named rejection.</li>
-            <li><strong>Budgets are enforced by code.</strong> Attempt caps and dollar ceilings live in a ledger, not in a prompt.</li>
-            <li><strong>Keys stay in your vault.</strong> The launcher loads them from 1Password or Bitwarden.</li>
-            <li><strong>Squads you approve stay reusable</strong>, in the repo they were built for or shared across every project.</li>
-          </ul>
-          <pre class="code"><code>git clone https://github.com/svetozar-skalper-corporation/opencode-venice-central.git ~/.config/opencode</code></pre>
-          <p class="note">Back up an existing <code>~/.config/opencode</code> first. MIT licence.</p>
-          <p class="actions"><a class="btn btn--holo" href="https://github.com/svetozar-skalper-corporation/opencode-venice-central">Open OpenCode Central on GitHub</a></p>
-        </div>
-      </article>
+      <div id="shelf" class="shelf"></div>
+      <noscript>
+        <ul class="ticks">
+          <li><a href="https://svetozar-skalper-corporation.io/opencode-venice-central/">OpenCode Venice Central</a> — one setup that turns every prompt into verified agent work under your control. <a href="https://github.com/svetozar-skalper-corporation/opencode-venice-central">Source on GitHub</a>.</li>
+        </ul>
+      </noscript>
     </section>
 
     <!-- B4 · The casino -->
