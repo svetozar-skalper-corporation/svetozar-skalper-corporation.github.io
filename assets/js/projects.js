@@ -111,3 +111,36 @@ const PROJECTS = [
     });
   });
 })();
+
+// The top-left menu: the same PROJECTS list, one tap to each hosted page.
+(function projectsMenu() {
+  const menu = document.getElementById("projects-menu");
+  const toggle = document.getElementById("projects-toggle");
+  const panel = document.getElementById("projects-panel");
+  if (!menu || !toggle || !panel) return;
+
+  const esc = (value) =>
+    String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const external = (href) => (/^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : "");
+  // A project's hosted page is its primary link (the live page); fall back to its first link.
+  const hosted = (p) => (p.links || []).find((l) => l.primary) || (p.links || [])[0] || null;
+
+  panel.innerHTML =
+    `<p class="projects-panel__head">Open projects</p><ul class="projects-list">` +
+    PROJECTS.map((p) => {
+      const link = hosted(p);
+      if (!link) return "";
+      return `<li><a href="${esc(link.href)}"${external(link.href)}>${
+        p.kind ? `<span class="pl__kind">${esc(p.kind)}</span>` : ""
+      }<span class="pl__title">${esc(p.title)}</span>${p.tagline ? `<span class="pl__tag">${esc(p.tagline)}</span>` : ""}</a></li>`;
+    }).join("") +
+    `</ul>`;
+
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  document.addEventListener("click", (event) => { if (!menu.contains(event.target)) setOpen(false); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") setOpen(false); });
+})();
