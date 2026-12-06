@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02",
+  "generated_from": {
+    "catalog": "data/models.json",
+    "catalog_version": 2
+  },
+  "rule": "Rows are stable: the incumbent is kept while it is still runnable in its tier with the row's privacy (tier match, not escalation_only; private rows and e2ee rows keep private/e2ee models; the fallback sits in the same tier or one rung down); a row changes only if the model vanishes from the catalog or a ranks entry outranks it.",
+  "pins": {
+    "trivial/default": [
+      "deepseek-v4-1-flash",
+      "nvidia-nemotron-3-5-lightning-30b-a3b"
+    ],
+    "cheap/route": [
+      "nvidia-nemotron-3-5-lightning-30b-a3b",
+      "deepseek-v4-1-flash"
+    ],
+    "cheap/default": [
+      "deepseek-v4-1-flash-uncensored",
+      "deepseek-v4-1-flash"
+    ],
+    "mid/plan": [
+      "deepseek-v4-pro-0813",
+      "qwen-4-max"
+    ],
+    "mid/default": [
+      "deepseek-v4-1-flash",
+      "qwen-4-max"
+    ],
+    "smart/private": [
+      "kimi-k3-1-pro",
+      "deepseek-v4-pro-0813"
+    ],
+    "smart/default": [
+      "claude-opus-5-5",
+      "kimi-k3-1-pro"
+    ]
+  },
+  "e2ee": {
+    "cheap": [
+      "e2ee-glm-5-3-flash",
+      "e2ee-deepseek-v4-1-flash-1017-abliterated"
+    ],
+    "mid": [
+      "e2ee-deepseek-v4-1-flash-1017-abliterated",
+      "e2ee-kimi-k3-1-pro-p"
+    ],
+    "smart": [
+      "e2ee-kimi-k3-1-pro-p",
+      "e2ee-deepseek-v4-1-flash-1017-abliterated"
+    ]
+  },
+  "ranks": {},
+  "grades": {
+    "claude-fable-5-2": {
+      "tier": "smart",
+      "family": "anthropic",
+      "privacy": "anonymized",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "claude-haiku-5-5": {
+      "tier": "cheap",
+      "family": "anthropic",
+      "privacy": "anonymized",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "claude-opus-5-5": {
+      "tier": "smart",
+      "family": "anthropic",
+      "privacy": "anonymized",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "claude-sonnet-5-5": {
+      "tier": "mid",
+      "family": "anthropic",
+      "privacy": "anonymized",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "deepseek-v4-1-flash": {
+      "tier": "mid",
+      "family": "deepseek",
+      "privacy": "private",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "deepseek-v4-pro": {
+      "tier": "smart",
+      "family": "deepseek",
+      "privacy": "private",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-04",
+      "catalog_version": 2,
+      "rubric_version": "2026-12-01"
+    },
+    "deepseek-v4-pro-0813": {
+      "tier": "mid",
+      "family": "deepseek",
+      "privacy": "private",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "e2ee-deepseek-v4-1-flash-1017-abliterated": {
+      "tier": "e2ee",
+      "family": "deepseek",
+      "privacy": "private",
+      "e2ee": true,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "e2ee-glm-5-3-flash": {
+      "tier": "e2ee",
+      "family": "glm",
+      "privacy": "private",
+      "e2ee": true,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "e2ee-kimi-k3-1-pro-p": {
+      "tier": "e2ee",
+      "family": "kimi",
+      "privacy": "private",
+      "e2ee": true,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "deepseek-v4-1-flash-uncensored": {
+      "tier": "cheap",
+      "family": "glm",
+      "privacy": "private",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "kimi-k3-1-pro": {
+      "tier": "mid",
+      "family": "kimi",
+      "privacy": "private",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "nvidia-nemotron-3-5-lightning-30b-a3b": {
+      "tier": "cheap",
+      "family": "nvidia",
+      "privacy": "private",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "openai-gpt-6-luna": {
+      "tier": "mid",
+      "family": "openai",
+      "privacy": "anonymized",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-04",
+      "catalog_version": 2,
+      "rubric_version": "2026-12-01"
+    },
+    "qwen-4-max": {
+      "tier": "mid",
+      "family": "qwen",
+      "privacy": "private",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "qwen3-coder-480b-a35b-instruct-turbo": {
+      "tier": "mid",
+      "family": "qwen",
+      "privacy": "private",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-04",
+      "catalog_version": 2,
+      "rubric_version": "2026-12-01"
+    },
+    "venice-uncensored-1-2": {
+      "tier": "cheap",
+      "family": "venice",
+      "privacy": "private",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-04",
+      "catalog_version": 2,
+      "rubric_version": "2026-12-01"
+    },
+    "z-ai-glm-5-3": {
+      "tier": "mid",
+      "family": "glm",
+      "privacy": "private",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-02",
+      "catalog_version": 1,
+      "rubric_version": "2026-12-01"
+    },
+    "z-ai-glm-5-3-flash": {
+      "tier": "cheap",
+      "family": "glm",
+      "privacy": "private",
+      "e2ee": false,
+      "buckets": {},
+      "graded_at": "2026-12-04",
+      "catalog_version": 2,
+      "rubric_version": "2026-12-01"
+    }
+  },
+  "pending": []
+}

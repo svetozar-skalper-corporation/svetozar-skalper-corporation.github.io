@@ -1,0 +1,36 @@
+{
+  "squad": "opencode-config-hygiene",
+  "edge": "config-surgeon->root",
+  "wave": "W1",
+  "from_domain": "config-surgeon",
+  "to": "root",
+  "attempt": 1,
+  "prefix_sha256": "07b7e7fa12bbc1007109ead202306a6172275ff906bd620b09c94cbaad4b52a8",
+  "seam_schema_version": 2,
+  "complete": true,
+  "artifact": {
+    "kind": "file",
+    "payload": null,
+    "files": [
+      {
+        "path": "/Users/neopsyon/.config/opencode/scripts/squad/registry.py",
+        "sha256": "051a538ee1e2a1a2570e0047897cd8e6030466bb166b2797cc5af51671e7397f"
+      }
+    ]
+  },
+  "dod": {
+    "verifier": "touched JSON parses, scripts pass syntax checks, backups diff cleanly, gate-named counts match",
+    "passed": true,
+    "evidence": "verifier passed"
+  },
+  "exports": [],
+  "imports": [],
+  "from_agent": "opencode-config-hygiene/config-surgeon",
+  "confidence": "high",
+  "reload_required": {
+    "scope": "scripts/squad/registry.py",
+    "reason": "root-file allowlist now accepts CNAME (GitHub Pages custom domain)",
+    "action": "restart-opencode",
+    "who": "operator"
+  }
+}

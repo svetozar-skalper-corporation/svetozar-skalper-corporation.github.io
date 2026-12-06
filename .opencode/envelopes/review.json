@@ -1,0 +1,1 @@
+{"model": "qwen-3-8-flash", "complexity": "mechanical", "evidence": "{\"verdict\":\"pass\",\"findings\":[]} — 15/15 agent files and 7/7 JSON sites: deny * > * then allow then deny-pair, in order, no orphans. Producer checks: json.load ok, squadctl validate ok:true, selftest failures 31 unchanged, C121 PASS."}

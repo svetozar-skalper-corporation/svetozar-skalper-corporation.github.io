@@ -1,0 +1,565 @@
+{
+  "experimental": {
+    "subagent_depth": 4
+  },
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "local",
+        "command": [
+          "sh",
+          "-c",
+          "GITHUB_PERSONAL_ACCESS_TOKEN=\"$(gh auth token)\" exec docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN -e GITHUB_TOOLSETS=repos,issues,pull_requests,actions ghcr.io/github/github-mcp-server stdio --read-only"
+        ]
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp@0.0.86",
+          "--headless",
+          "--isolated",
+          "--image-responses=omit",
+          "--allowed-origins=http://localhost:8000"
+        ]
+      }
+    }
+  },
+  "providers": {
+    "venice": {
+      "models": {
+        "deepseek-v4-pro": {
+          "name": "deepseek (auto-registered)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 5.0
+          }
+        },
+        "deepseek-v4-pro-0813": {
+          "name": "deepseek (auto-registered)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          },
+          "cost": {
+            "input": 1.65,
+            "output": 4.95
+          }
+        },
+        "claude-sonnet-5-5": {
+          "name": "anthropic (auto-registered)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "cost": {
+            "input": 2,
+            "output": 10
+          }
+        },
+        "deepseek-v4-1-flash-uncensored": {
+          "name": "deepseek (auto-registered)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          },
+          "cost": {
+            "input": 0.375,
+            "output": 1.5
+          }
+        },
+        "nvidia-nemotron-3-5-lightning-30b-a3b": {
+          "name": "nvidia (auto-registered)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "cost": {
+            "input": 0.075,
+            "output": 0.3
+          }
+        },
+        "deepseek-v4-1-flash": {
+          "name": "deepseek (auto-registered)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 262144
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 1.2
+          }
+        }
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "git add *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* add *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git am *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* am *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git apply *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* apply *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git bisect *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* bisect *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* branch *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git checkout *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* checkout *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git cherry-pick *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* cherry-pick *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* clean *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clone *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* clone *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git commit *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* commit *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git config *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* config *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git fetch *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* fetch *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git filter-branch *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* filter-branch *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git filter-repo *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* filter-repo *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git gc *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* gc *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git init *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* init *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git lfs *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* lfs *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git merge *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* merge *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git mv *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* mv *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git notes *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* notes *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git pull *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* pull *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* push *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git rebase *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* rebase *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git reflog *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* reflog *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git remote *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* remote *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git replace *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* replace *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* reset *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git restore *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* restore *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git revert *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* revert *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git rm *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* rm *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git stash *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* stash *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git submodule *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* submodule *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git switch *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* switch *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git symbolic-ref *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* symbolic-ref *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git tag *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* tag *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git update-index *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* update-index *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git update-ref *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* update-ref *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git worktree *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* worktree *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git prune *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git -* prune *",
+      "effect": "deny"
+    }
+  ]
+}

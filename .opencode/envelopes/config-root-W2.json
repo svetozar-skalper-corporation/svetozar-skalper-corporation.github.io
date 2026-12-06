@@ -1,0 +1,93 @@
+{
+  "squad": "scaffold-continuation-squad",
+  "edge": "config->root",
+  "wave": "W2",
+  "from_domain": "config",
+  "to": "root",
+  "attempt": 1,
+  "prefix_sha256": "b154870a78ce7f82c8691b8bdfc6892cc29787afcad6cc07975c50e7325adb11",
+  "seam_schema_version": 2,
+  "complete": true,
+  "artifact": {
+    "kind": "file",
+    "payload": null,
+    "files": [
+      {
+        "path": ".opencode/agents/svetozar-skalper-squad/qa.md",
+        "sha256": "b123c9703431246e54919e6ed7387028e6545b72e4c667998242f6865ef33700"
+      },
+      {
+        "path": ".opencode/agents/svetozar-skalper-squad/seam-reviewer-uncensored.md",
+        "sha256": "c7bed5e53792acc7dcf5276542c9501171c85a7328fac9341fe427634b8112a5"
+      },
+      {
+        "path": ".opencode/agents/svetozar-skalper-squad/root.md",
+        "sha256": "b88572de173d3b3e5c6df3dc06e1ec9275464a217a86c4bae6ca21b79df1c745"
+      },
+      {
+        "path": ".opencode/agents/svetozar-skalper-squad/media.md",
+        "sha256": "d7fd320f04a687df890499a659107738020f46cd6c82336982a76c7ddd8f6e8a"
+      },
+      {
+        "path": ".opencode/agents/svetozar-skalper-squad/frontend.md",
+        "sha256": "0e53ed2875521c784a1f7dbdf13ceaef34e34787df7b9d1223a1c4385b6f6427"
+      },
+      {
+        "path": ".opencode/agents/svetozar-skalper-squad/org-ops.md",
+        "sha256": "7946632eca3adb2ea0843cee8c8cfc4af32f15f7a75bc844b4cd5cad26eea874"
+      },
+      {
+        "path": ".opencode/agents/svetozar-skalper-squad/review.md",
+        "sha256": "4392d698641c41c4f0b73feded517f6c2cbeb09daccdde213be0d0b3c55678d3"
+      },
+      {
+        "path": ".opencode/agents/svetozar-skalper-squad/narrative.md",
+        "sha256": "721f42b7116cdce4b8033584571463422dd0f66482321f704b363a51eaf2c504"
+      },
+      {
+        "path": ".opencode/agents/scaffold-continuation-squad/root.md",
+        "sha256": "a352f269dc80343858385e3e497fd18e4e084406ee9e6276113d043869307421"
+      },
+      {
+        "path": ".opencode/agents/scaffold-continuation-squad/config.md",
+        "sha256": "5d75f022f4bee52150d1085d0968176b3285277f6db149f3a15fdaf637b2fd66"
+      },
+      {
+        "path": ".opencode/agents/phase-review-squad/root.md",
+        "sha256": "3eaaeae631b5e60fae9f8a5c83a80ca186e8eccaf2a13f4604a743c45b6b0d22"
+      },
+      {
+        "path": ".opencode/agents/phase-review-squad/phase-review.md",
+        "sha256": "3f103f3c4402aa00918628a8259787c5be73a073d9b9463144cf75837aa3ec96"
+      },
+      {
+        "path": ".opencode/agents/proxy.md",
+        "sha256": "db86008e163f1f49c46099fd8130f6839b43cd082aa0fbe917dac247b4e0c54e"
+      },
+      {
+        "path": ".opencode/squad/svetozar-skalper-squad.json",
+        "sha256": "5966f9237a88d47ac92328753bf097fe4cb07d150b8100504b9e2d8b6b26bac2"
+      }
+    ]
+  },
+  "dod": {
+    "verifier": "build, lint and unit tests pass; exports match spec signatures",
+    "passed": true,
+    "evidence": "verifier passed"
+  },
+  "exports": [],
+  "imports": [],
+  "from_agent": "scaffold-continuation-squad/config-task",
+  "confidence": "high",
+  "self_review": {
+    "model": "qwen-3-8-flash",
+    "complexity": "mechanical",
+    "evidence": "{\"verdict\":\"pass\",\"findings\":[]} — 15/15 agent files and 7/7 JSON sites: deny * > * then allow then deny-pair, in order, no orphans. Producer checks: json.load ok, squadctl validate ok:true, selftest failures 31 unchanged, C121 PASS."
+  },
+  "reload_required": {
+    "scope": ".opencode/agents/**, ~/.config/opencode/scripts/squad/grants.py",
+    "reason": "task-leaf edits landed; wall ladder not yet in agent frontmatter (settle only covers central squads)",
+    "action": "restart-opencode",
+    "who": "operator"
+  }
+}

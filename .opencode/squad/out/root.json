@@ -1,0 +1,25 @@
+{
+  "task": "mcp-skill-wiring",
+  "squad": "scaffold-continuation-squad",
+  "dispatch": [
+    {
+      "domain": "config",
+      "agent": "scaffold-continuation-squad/config",
+      "model": "venice/deepseek-v4-1-flash",
+      "tier": "mid",
+      "complexity": "structural",
+      "write_targets": [".opencode/**"],
+      "scope": "github MCP (read-only docker) + playwright MCP in opencode.json; rename grants built-in-browser -> playwright in squad JSON + agent frontmatter; name every MCP tool in org-ops/org-ops-task/frontend/frontend-task; club-house-style skill wired into narrative/frontend/media/review; verifier.command repoints in squad JSON"
+    },
+    {
+      "domain": "owner-less repo-root tooling",
+      "agent": "general",
+      "model": "venice/deepseek-v4-1-flash",
+      "tier": "mid",
+      "complexity": "structural",
+      "write_targets": ["scripts/verify_site.py", "Makefile", "tests/test_site.py", "DEV_ENVIRONMENT.md", "PROJECT_WORKFLOW.md", "scripts/setup.sh", "setup.sh", "robots.txt"],
+      "finding": "bypass/owner-less: scaffold-continuation config owns .opencode/** only; root tooling has no owner in this squad"
+    }
+  ],
+  "wave": "W1 (disjoint write targets, parallel); proofs run after both land and after reload gate"
+}

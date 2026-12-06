@@ -1,0 +1,1 @@
+{"scope": ".opencode/agents/**, ~/.config/opencode/scripts/squad/grants.py", "reason": "task-leaf edits landed; wall ladder not yet in agent frontmatter (settle only covers central squads)", "action": "restart-opencode", "who": "operator"}
