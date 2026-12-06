@@ -18,37 +18,18 @@
 //   links        [{ label, href, primary }] — primary gets the holo button
 "use strict";
 
-const PROJECTS = [
-  {
-    title: "OpenCode Venice Central",
-    kind: "Config",
-    tagline: "One setup turns every prompt into verified agent work under your control.",
-    description:
-      "A shared configuration layer for OpenCode V2, running on Venice.ai models. It sits on top of both, and it isn't a fork of either.",
-    media: "assets/img/opencode-central.gif",
-    mediaAlt: "OpenCode Central: one prompt is routed, approved, verified and saved as a reusable squad",
-    tags: ["OpenCode V2", "Venice.ai", "Agents", "MCP"],
-    points: [
-      "Routing first, no LLM in the loop. A deterministic resolver fingerprints the repo and picks an owner before any specialist starts.",
-      "Nothing is created until you approve. New squads and every workflow gate wait for your decision.",
-      "Only complete work moves. Handoffs are schema and hash checked, and a failing check comes back as a named rejection.",
-      "Budgets are enforced by code. Attempt caps and dollar ceilings live in a ledger, not in a prompt.",
-      "Keys stay in your vault. The launcher loads them from 1Password or Bitwarden.",
-      "Squads you approve stay reusable, in the repo they were built for or shared across every project.",
-    ],
-    install: "git clone https://github.com/svetozar-skalper-corporation/opencode-venice-central.git ~/.config/opencode",
-    installNote: "Back up an existing ~/.config/opencode first. MIT licence.",
-    featured: true,
-    links: [
-      { label: "Open the live page", href: "https://svetozar-skalper-corporation.io/opencode-venice-central/", primary: true },
-      { label: "Source on GitHub", href: "https://github.com/svetozar-skalper-corporation/opencode-venice-central" },
-    ],
-  },
-];
+// Currently empty: the one saved entry sits in the parked snippet file beside
+// this script (see its header for the restore steps).
+const PROJECTS = [];
 
 (function shelf() {
   const root = document.getElementById("shelf");
   if (!root) return;
+
+  if (PROJECTS.length === 0) {
+    root.innerHTML = '<p class="note shelf__empty">The shelf is being restocked. Back soon.</p>';
+    return;
+  }
 
   const esc = (value) =>
     String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -135,6 +116,12 @@ const PROJECTS = [
       }<span class="pl__title">${esc(p.title)}</span>${p.tagline ? `<span class="pl__tag">${esc(p.tagline)}</span>` : ""}</a></li>`;
     }).join("") +
     `</ul>`;
+
+  // Nothing hosted to open: hide the whole menu so no empty panel is reachable.
+  if (!PROJECTS.some((p) => hosted(p))) {
+    menu.hidden = true;
+    return;
+  }
 
   const setOpen = (open) => {
     panel.hidden = !open;
